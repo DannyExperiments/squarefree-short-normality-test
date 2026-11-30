@@ -1,0 +1,3 @@
+# Mathematical review
+
+At r=q−1 in the all-fractional case, every positive deficit is needed to make their total one. On each proper incidence set the sum of deficits is strictly below one, hence the integer exponent is at least the entire incidence size. A variable common to all q generators only needs exponent q−1. Therefore deleting *any one* generator from the product gives a divisor, including when the generators share variables. All other reductions strip a coefficient at least one. Induction starts from integral closedness of the squarefree ideal itself. This controls ordinary powers and integral closure; it says nothing about sharpness of q−2.

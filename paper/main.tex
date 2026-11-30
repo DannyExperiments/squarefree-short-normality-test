@@ -1,0 +1,75 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{A shorter normality test for squarefree monomial ideals}
+\date{30 November 2026}
+\begin{document}
+\begin{abstract}For a squarefree monomial ideal with q minimal generators, must one test the power q$-$1 for normality? Testing powers 2 through q$-$2 suffices. The proof gives a recurrence for the integral closures of all the higher powers.\end{abstract}
+\maketitle
+\section{Normality and the last unchecked power}
+Let $I=(x^{u_1},\dots,x^{u_q})$ in a polynomial ring over a field, where
+the minimal exponent vectors belong to $\{0,1\}^n$. Write $\overline J$
+for the integral closure of an ideal. For $q\ge4$, Question 3.17 of
+\cite{source} asks whether testing powers $2,\ldots,q-2$ suffices. The
+authors establish the criterion for four and five generators.
+\begin{theorem}
+For every $r\ge q-1$, $\overline{I^r}=I\,\overline{I^{r-1}}$.
+Consequently $I$ is normal if and only if $I^j$ is integrally closed for
+$2\le j\le q-2$.
+\end{theorem}
+\begin{proof}
+The Newton polyhedron criterion expresses membership of $x^b$ in
+$\overline{I^r}$, for $b\in\mathbb N^n$, as feasibility of
+\[
+ \lambda_i\ge0,\qquad \sum_i\lambda_i=r,\qquad
+ \sum_i\lambda_i u_i\le b
+\]
+with the last comparison coordinatewise. If some $\lambda_i\ge1$,
+subtract $u_i$ from $b$ and one from $\lambda_i$. The remaining
+feasible point proves the required factorization. This covers every
+$r\ge q$.
+
+It remains to consider $r=q-1$ with every $\lambda_i<1$.
+The deficits $\delta_i=1-\lambda_i$ are strictly positive with sum one.
+For a fixed coordinate $j$, let $S=\{i:(u_i)_j=1\}$. If $S$ is
+nonempty and proper, then
+\[
+ b_j\ \ge\ |S|-\sum_{i\in S}\delta_i\ >\ |S|-1 .
+\]
+Integrality of $b_j$ gives $b_j\ge |S|$. At $S=[q]$ one has
+$b_j\ge q-1$, and at $S=\varnothing$ no exponent is required. These
+three bounds say that the product of any $q-1$ distinct generators
+divides $x^b$. Hence $x^b\in I^{q-1}$. This proves the forward inclusion.
+Adding one generator to a feasible representation proves the reverse
+inclusion.
+
+For $r=1$, each generator with positive coefficient in a feasible
+convex combination divides $x^b$: every coordinate used by it receives
+positive weight and thus has $b_j\ge1$. This proves $\overline I=I$.
+If the tested powers are closed, induction from $q-1$ using the
+recurrence proves $\overline{I^r}=I^r$ in every degree. The converse
+is the definition of normality.
+\end{proof}
+\section{A coordinate at the threshold}
+For four generators take $\lambda_i=3/4$. A variable in three generators
+receives weight $9/4$ and therefore needs exponent at least three; a
+variable in all four also needs exponent at least three. One can omit
+the same generator throughout the product, even though the incidence
+sets vary from one coordinate to the next. No assertion that $q-2$ is
+the shortest possible test is required.
+
+\section*{Verification and disclosure}
+The proof and prior-work comparison were reviewed internally with AI assistance.
+The accompanying Lean file verifies the denominator-cleared coordinate rounding lemma. The finite checks are diagnostics.
+The paper has not undergone external peer review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

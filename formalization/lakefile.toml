@@ -1,0 +1,5 @@
+name = "squarefree_short_normality_test"
+version = "1.0.0"
+defaultTargets = ["Supporting"]
+[[lean_lib]]
+name = "Supporting"
